@@ -1475,8 +1475,24 @@ for i in range(0,7):
     start = i*50
     end = start + 49
     print("\nDay %d"  %i)
-    plot_a_contig("calories","test_score",start,end)
+    plot_contig("calories","test_score",start,end)
 
 print("""Wait a second--the calories value for Day 4 spans 0 to 200, while the
 calories value for all the other Days spans 0 to 400. Something is wrong
 with Day 4, at least on the first week.""")
+
+running_total_of_thursday_calories = 0
+running_total_of_non_thursday_calories = 0
+count = 0
+for week in range(0,4):
+    for day in range(0,7):
+        for subject in range(0,50):
+            position = (week * 350) + (day * 50) + subject
+            if (day == 4): 
+              runnig_total_of_thursday_calories += training_df['calories'][position]
+
+mean_of_thursday_calories = running_total_of_thursday_calories / 200
+mean_of_non_thursday_calories = running_total_of_non_thursday_calories / 1200
+
+print("The mean of Thursday calories is %.0f" %(mean_of_thursday_calories))
+print("The mean of calories on days other than Thursday is %.0f" %(mean_of_non_thursday_calories))
